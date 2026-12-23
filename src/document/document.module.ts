@@ -18,4 +18,4 @@ import { FileParserService } from './parser/file-parser.service';
   providers: [DocumentService, FileParserService],
   exports: [DocumentService, FileParserService],
 })
-export class DocumentModule { }
+export class DocumentModule {}
