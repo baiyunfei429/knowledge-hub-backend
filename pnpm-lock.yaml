@@ -71,6 +71,9 @@ importers:
       multer:
         specifier: ^2.2.0
         version: 2.5.0
+      neo4j-driver:
+        specifier: ^6.2.0
+        version: 6.3.2
       officeparser:
         specifier: ^7.3.0
         version: 7.8.0(supports-color@8.1.1)
@@ -101,6 +104,9 @@ importers:
       uuid:
         specifier: ^14.0.1
         version: 14.0.3
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.7
     devDependencies:
       '@eslint/eslintrc':
         specifier: ^3.2.0
@@ -3333,6 +3339,16 @@ packages:
 
   neo-async@2.6.2:
     resolution: {integrity: sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==}
+
+  neo4j-driver-bolt-connection@6.3.2:
+    resolution: {integrity: sha512-YZ3kMSOi12xWvouAuCFrDdHbtN6XdSdg2WQEUhtu2kA3MYLDCbdIIJA3aUUVw3hHL0J1+JKHtvsPT4VDXWDXKQ==}
+
+  neo4j-driver-core@6.3.2:
+    resolution: {integrity: sha512-ZUhY1hon81bdsFeYsPqlngKOCEZPbmaUeJADyyYBLHMFYF9vpxRxN1Fdig2pLZCTySKq6L9nxxdcAwk60kwrqw==}
+
+  neo4j-driver@6.3.2:
+    resolution: {integrity: sha512-rc4R6KpTG+a434toE9iFYQhsBqs2pvp4FlGXSA6eW3jGZQNe5g12FhE/ZjetfMUnXI9bxjWPaw0JOUiM9svl3Q==}
+    engines: {node: '>=18.0.0'}
 
   node-abort-controller@3.1.0:
     resolution: {integrity: sha512-rpVgrXyHwHPGufGxZT1ttkXQwQiVDifiqbOHCR4InwFpQ4aItUuc3zX7l/0dKd0hXHaqftdXTh8eSZGzqCI9AA==}
@@ -8211,6 +8227,20 @@ snapshots:
       content-type: 2.1.0
 
   neo-async@2.6.2: {}
+
+  neo4j-driver-bolt-connection@6.3.2:
+    dependencies:
+      buffer: 6.0.3
+      neo4j-driver-core: 6.3.2
+      string_decoder: 1.4.0
+
+  neo4j-driver-core@6.3.2: {}
+
+  neo4j-driver@6.3.2:
+    dependencies:
+      neo4j-driver-bolt-connection: 6.3.2
+      neo4j-driver-core: 6.3.2
+      rxjs: 7.8.2
 
   node-abort-controller@3.1.0: {}
 
