@@ -19,7 +19,7 @@ export interface WebSearchResult {
 export class WebSearchService {
   private readonly logger = new Logger(WebSearchService.name);
 
-  constructor(private readonly config: ConfigService) { }
+  constructor(private readonly config: ConfigService) {}
 
   async search(query: string, count = 5): Promise<WebSearchResult> {
     const apiKey = this.config.get<string>('BOCHA_API_KEY');
@@ -44,8 +44,6 @@ export class WebSearchService {
         count: Math.min(Math.max(count, 1), 10),
       }),
     });
-    this.logger.log('bocha ---- response');
-    this.logger.log(response);
 
     if (!response.ok) {
       const detail = await response.text();
