@@ -3,3 +3,4 @@ allowBuilds:
   better-sqlite3: false
   core-js: false
   tesseract.js: false
+  unrs-resolver: false
