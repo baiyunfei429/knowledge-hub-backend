@@ -1,11 +1,15 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
-import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
+import { startLangfuseTracing, shutdownLangfuseTracing } from './observability/langfuse';
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule);
-  app.useBodyParser('json', { limit: '10mb' });
+  startLangfuseTracing();
+  const app = await NestFactory.create(AppModule);
+  app.enableShutdownHooks();
+  process.once('beforeExit', () => {
+    shutdownLangfuseTracing();
+  });
   app.enableCors({
     origin: true,
     credentials: true,
