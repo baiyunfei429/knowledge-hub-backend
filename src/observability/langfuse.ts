@@ -1,7 +1,10 @@
 import { Logger } from '@nestjs/common';
 import { NodeSDK } from '@opentelemetry/sdk-node';
 import { LangfuseSpanProcessor } from '@langfuse/otel';
-import { startActiveObservation, propagateAttributes } from '@langfuse/tracing';
+import {
+  startActiveObservation,
+  propagateAttributes,
+} from '@langfuse/tracing';
 
 const logger = new Logger('Langfuse');
 

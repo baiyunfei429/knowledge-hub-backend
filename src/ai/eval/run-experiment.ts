@@ -35,9 +35,9 @@ async function main() {
   const filter = process.env.EVAL_FILTER;
   const data = filter
     ? GOLDEN_DATASET.filter(
-      (item) =>
-        item.metadata.id === filter || item.metadata.suite === filter,
-    )
+        (item) =>
+          item.metadata.id === filter || item.metadata.suite === filter,
+      )
     : GOLDEN_DATASET;
   const user = evalUser();
 

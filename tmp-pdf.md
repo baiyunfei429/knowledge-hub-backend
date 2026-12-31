@@ -101,12 +101,12 @@
 5. **两层自适应评估体系（CorrectiveRAG + AdaptiveRAG）**  
    引入 RAGAS 构建双层质量评估机制：
 
-![](http://localhost:9000/knowledge-hub/pdf-images/2026/12/22/pdf_img_p3_0-d087542d-8897-4b10-a883-353c718e2d3d.png)
+![](http://localhost:9000/knowledge-hub/documents/2026/12/30/avatar.jpg)
 
    - 第一层（检索评估）：对知识库召回文档评估 Context Precision 与 Context Recall，未达标则触发自动重新检索；  
    - 第二层（生成评估）：在输出答案前评估 ResponseRelevancy 与 Faithfulness。每层均设置信度阈值，任一环节未通过即转入人工审核流程，确保输出质量可控。
 
-6. **人工介入审批机制（Human-in-the-Loop）**  
+1. **人工介入审批机制（Human-in-the-Loop）**  
    针对多次评估均低于阈值的低置信度结果，集成 LangGraph 的 HITL 能力。通过 `interrupt` 函数在关键节点挂起工作流，由业务人员审核或修正后恢复执行，保障敏感场景下的决策安全与结果可靠性。
 
 ### 基于 DeepSeek-V3 模型的 RAG 医疗文档知识库系统
